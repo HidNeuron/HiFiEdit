@@ -31,7 +31,7 @@ p { margin: 0 0 18px; }
 .note, .meta, footer { color: var(--muted); }
 .prose p { max-width: 75ch; }
 .table-scroll { overflow-x: auto; margin: 24px 0 12px; }
-table { width: 100%; min-width: 780px; border-collapse: collapse; background: var(--surface); font-variant-numeric: tabular-nums; }
+table { width: 100%; min-width: 940px; border-collapse: collapse; background: var(--surface); font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 thead th { background: #edf4ef; }
 tbody th:first-child { min-width: 140px; }
@@ -73,3 +73,7 @@ dialog img { display: block; max-width: 100%; max-height: 78vh; margin: auto; }
 .overview { margin-top: 22px; }
 .overview img { width: 100%; height: auto; aspect-ratio: auto; border: 1px solid var(--line); border-radius: 8px; }
 .overview figcaption { color: var(--muted); font-weight: 400; }
+
+.metrics-heading { margin-top: 28px; }
+.metrics { min-width: 0; max-width: 620px; }
+.metrics td { text-align: center; }

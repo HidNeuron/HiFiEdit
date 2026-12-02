@@ -4,18 +4,20 @@ const methods = ['hifiedit', 'directedit'];
 const ratings = ['Success', 'Partial success', 'Failure'];
 const labels = ['Original', 'HiFiEdit', 'DirectEdit'];
 const pageSize = 12;
-const backboneCases = {
-    flux: cases.map(item => ({
+function pairedBackbone(outcomes, editedImage) {
+    return cases.map(item => ({
         ...item,
         comment: undefined,
-        ...fluxOutcomes[item.id],
-        images: [
-            item.images[0],
-            `flux/hifiedit/${item.id}/edit_awg.webp`,
-            `flux/directedit/${item.id}/official_edit.webp`,
-        ],
-    })),
+        ...outcomes[item.id],
+        images: [item.images[0], ...methods.map(method => editedImage(item.id, method))],
+    }));
+}
+
+const backboneCases = {
+    flux: pairedBackbone(fluxOutcomes, (id, method) =>
+        `flux/${method}/${id}/${method === 'hifiedit' ? 'edit_awg' : 'official_edit'}.webp`),
     sd35: cases,
+    klein: pairedBackbone(kleinOutcomes, (id, method) => `klein/${method}/${id}/edit.webp`),
 };
 let page = 0;
 
@@ -113,7 +115,7 @@ function render() {
 }
 
 function openCaseLink() {
-    const match = /^#case=(?:(flux|sd35)\/)?(\d{12})$/.exec(location.hash);
+    const match = /^#case=(?:(flux|sd35|klein)\/)?(\d{12})$/.exec(location.hash);
     if (!match) return false;
     byId('filters').reset();
     byId('backbone').value = match[1] || 'sd35';
