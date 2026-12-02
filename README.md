@@ -1,6 +1,6 @@
 # HiFiEdit: Image Editing with High Fidelity to Both the Original Image and the Editing Requirements
 
-Academic project page with a side-by-side gallery of 700 PIE-Bench image edits on SD3.5. The site serves directly from the repository root. The images and annotations live alongside the static HTML, CSS, and JavaScript.
+Academic project page with a side-by-side gallery of 700 PIE-Bench image edits on SD3.5-Medium. The site serves directly from the repository root. The images and annotations live alongside the static HTML, CSS, and JavaScript.
 
 ## Preview
 
