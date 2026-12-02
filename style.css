@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  --paper: #f9faf8;
+  --ink: #182722;
+  --muted: #50635b;
+  --green: #135e49;
+  --line: #d5e0da;
+  --surface: #fff;
+  font: 100%/1.6 Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--green); text-underline-offset: 0.2em; }
+.wrap { max-width: 1130px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 48px); }
+.hero { padding: clamp(48px, 9vw, 105px) 0 clamp(35px, 6vw, 70px); background: #e7f1eb; border-bottom: 1px solid var(--line); }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.12; }
+h1 { font-size: clamp(2.2rem, 5.4vw, 4.65rem); letter-spacing: -.045em; max-width: 1040px; margin: 0 0 28px; }
+h2 { font-size: clamp(1.95rem, 4vw, 3rem); letter-spacing: -.03em; margin: 0 0 10px; }
+h3 { margin: .25rem 0 .8rem; line-height: 1.35; font-size: 1.15rem; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hero nav a { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; font-weight: 650; text-decoration: none; }
+section { margin-block: 60px; scroll-margin-top: 20px; }
+p { margin: 0 0 18px; }
+.note, .meta, footer { color: var(--muted); }
+.prose p { max-width: 75ch; }
+.table-scroll { overflow-x: auto; margin: 24px 0 12px; }
+table { width: 100%; min-width: 590px; border-collapse: collapse; background: var(--surface); font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: #edf4ef; }
+th:first-child { min-width: 140px; }
+th:nth-child(n+3), td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+#filters { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+label { display: grid; gap: 5px; font-size: .9rem; font-weight: 600; }
+input, select, button { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; min-height: 42px; font: inherit; }
+input, select { width: 100%; }
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.results-bar, .section-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.results-bar p, .section-title h2 { margin: 0; }
+article { padding: clamp(10px, 2.2vw, 22px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-block: 16px; }
+.meta { font-size: .875rem; }
+.triptych { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, 1.4vw, 16px); }
+figure { margin: 0; min-width: 0; }
+figure button { display: block; width: 100%; padding: 0; min-height: 0; border: 0; overflow: hidden; cursor: zoom-in; background: #eef1ef; }
+figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+figcaption { margin-top: 6px; font-size: .9rem; font-weight: 650; }
+.outcome, .issue { display: block; font-size: .87rem; }
+.outcome { color: var(--green); }
+.outcome[data-rating="Partial success"] { color: #815411; }
+.outcome[data-rating="Failure"] { color: #872f2a; }
+.issue, details { color: var(--muted); font-weight: 400; }
+details { margin-top: 12px; }
+details p { margin: .35rem 0; }
+summary { cursor: pointer; }
+#next-bottom { display: block; margin: 20px auto 0; }
+#next-bottom[hidden] { display: none; }
+pre { background: #edf4ef; border-radius: 10px; padding: 20px; overflow-x: auto; }
+footer { border-top: 1px solid var(--line); padding-block: 22px; font-size: .9rem; }
+dialog { width: min(94vw, 850px); max-height: 94vh; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+dialog::backdrop { background: #10201bd9; }
+dialog img { display: block; max-width: 100%; max-height: 78vh; margin: auto; }
+@media (max-width: 740px) { #filters { grid-template-columns: 1fr 1fr; } .wide { display: none; } }
+@media (max-width: 390px) { figcaption, .outcome, .issue { font-size: .75rem; } }

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HiFiEdit is a training-free image editor. Explore a side-by-side comparison of HiFiEdit and DirectEdit on all 700 PIE-Bench cases.">
+  <title>HiFiEdit: Image Editing with High Fidelity</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>HiFiEdit: Image Editing with High Fidelity<br class="wide"> to Both the Original Image and the Editing Requirements</h1>
+      <nav aria-label="On this page">
+        <a href="#results">Results</a><a href="#abstract">Abstract</a><a href="#gallery">Gallery</a><a href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="results">
+      <h2>PIE-Bench results</h2>
+      <p>Visual assessment of 700 paired edits on SD3.5. Each method produced one result per instruction.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Outcome</th><th scope="col">Definition</th><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th></tr></thead>
+          <tbody>
+            <tr data-rating="Success"><th scope="row">Success</th><td>The requested edit is clearly completed, content outside the intended edit is substantially preserved, and there are no conspicuous artifacts.</td><td></td><td></td></tr>
+            <tr data-rating="Partial success"><th scope="row">Partial success</th><td>The result makes meaningful progress toward the requested edit, or completes it with visible artifacts or substantial changes to unrelated content.</td><td></td><td></td></tr>
+            <tr data-rating="Failure"><th scope="row">Failure</th><td>The result shows little or no meaningful progress toward the requested edit, or changes the image to an incorrect target.</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">For example, in <a href="#case=314000000006">case 314000000006</a>, HiFiEdit removes the moon and leaves a visible circular patch. The result counts as partial success.</p>
+      <div id="featured" aria-label="Example comparison"></div>
+    </section>
+    <section id="abstract" class="prose">
+      <h2>Abstract</h2>
+      <p>Text-guided editing must realize the requested change while preserving the original image outside the intended edit. HiFiEdit is a training-free method that uses aligned inversion to cache source features at matching timesteps. During denoising, regional source-feature replacement protects content outside the edit, and target-conditioned features drive the editable region. For object removal, task-dependent initialization reduces the influence of the original object. The editing pass uses a single target denoising branch.</p>
+    </section>
+    <section id="gallery">
+      <h2>Explore all 700 edits</h2>
+      <form id="filters" role="search">
+        <label>Search<input id="query" type="search" placeholder="Sample ID, instruction, or prompt"></label>
+        <label>Category<select id="category"><option value="">All categories</option></select></label>
+        <label>HiFiEdit outcome<select id="hifi"></select></label>
+        <label>DirectEdit outcome<select id="direct"></select></label>
+      </form>
+      <div class="results-bar">
+        <p id="count" role="status"></p>
+        <nav aria-label="Pagination"><button id="prev" type="button">Previous</button><span id="page"></span><button id="next" type="button">Next</button></nav>
+      </div>
+      <div id="cases"></div>
+      <button id="next-bottom" type="button">Next page</button>
+    </section>
+    <section id="bibtex">
+      <div class="section-title"><h2>BibTeX</h2><button id="copy" type="button">Copy</button></div>
+      <pre><code id="citation">@article{hifiedit,
+  title  = {HiFiEdit: Image Editing with High Fidelity to Both the Original Image and the Editing Requirements},
+  author = {AUTHOR NAMES},
+  journal = {VENUE OR PREPRINT},
+  year   = {YEAR}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="wrap">Benchmark images and instructions from <a href="https://github.com/cure-lab/PnPInversion">PIE-Bench</a>. See the <a href="https://desongyang.github.io/Directedit/">DirectEdit project page</a> for the comparison method.</footer>
+  <dialog id="zoom" aria-labelledby="caption">
+    <div class="section-title"><span id="caption"></span><button id="close" type="button">Close</button></div>
+    <img id="expanded" alt="">
+  </dialog>
+</body>
+</html>
