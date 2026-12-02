@@ -14,4 +14,4 @@ In the GitHub repository, go to **Settings → Pages**. Under **Build and deploy
 
 The page computes its outcome totals from `data.js`. All results use the same rating definitions. The revised review revisits 44 previously failed outputs tagged for artifacts. An edit with meaningful progress is a partial success when artifacts or unrelated changes keep it from meeting the success definition.
 
-Update the placeholder author, publication, and year fields in the BibTeX block in `index.html` when citation details are available.
+Update the publication venue in the BibTeX block in `index.html` when it is available.
