@@ -59,7 +59,7 @@
     </section>
     <section id="abstract" class="prose">
       <h2>Abstract</h2>
-      <p>Text-guided editing must realize the requested change while preserving the original image outside the intended edit. HiFiEdit is a training-free method that uses aligned inversion to cache source features at matching timesteps. During denoising, regional source-feature replacement protects content outside the edit, and target-conditioned features drive the editable region. For object removal, task-dependent initialization reduces the influence of the original object. The editing pass uses a single target denoising branch.</p>
+      <p>Text-guided editing must realize the requested change while preserving the original image outside the intended edit. HiFiEdit is a training-free method that uses inversion to cache source features at designated timesteps and Transformer blocks. During denoising, regional source-feature replacement protects content outside the edit, and target-conditioned features drive the editable region. For object removal, task-dependent initialization reduces the influence of the original object. The editing process uses a single target denoising branch without an extra reconstruction branch.</p>
     </section>
     <section id="overview">
       <h2>Method overview</h2>
