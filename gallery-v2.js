@@ -135,4 +135,7 @@ byId('copy').addEventListener('click', async () => {
     }
 });
 window.addEventListener('hashchange', openCaseLink);
-if (!openCaseLink()) render();
+if (!openCaseLink()) {
+    byId('category').value = String(categories.indexOf('Object removal'));
+    render();
+}
