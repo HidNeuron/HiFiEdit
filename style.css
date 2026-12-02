@@ -62,3 +62,7 @@ dialog::backdrop { background: #10201bd9; }
 dialog img { display: block; max-width: 100%; max-height: 78vh; margin: auto; }
 @media (max-width: 740px) { #filters { grid-template-columns: 1fr 1fr; } .wide { display: none; } }
 @media (max-width: 390px) { figcaption, .outcome, .issue { font-size: .75rem; } }
+
+.overview { margin-top: 22px; }
+.overview img { width: 100%; height: auto; aspect-ratio: auto; border: 1px solid var(--line); border-radius: 8px; }
+.overview figcaption { color: var(--muted); font-weight: 400; }

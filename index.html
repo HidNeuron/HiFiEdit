@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="HiFiEdit is a training-free image editor. Explore a side-by-side comparison of HiFiEdit and DirectEdit on all 700 PIE-Bench cases.">
   <title>HiFiEdit: Image Editing with High Fidelity</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=overview">
   <script defer src="data.js"></script>
   <script defer src="gallery-v2.js"></script>
 </head>
@@ -15,7 +15,7 @@
       <h1>HiFiEdit: Image Editing with High Fidelity<br class="wide"> to <em>Both</em> the Original Image <em>and</em> the Editing Requirements</h1>
       <p class="authors">Dongwei Gan, Xiang Yu, Jianxin Wu</p>
       <nav aria-label="On this page">
-        <a href="#results">Results</a><a href="#abstract">Abstract</a><a href="#gallery">Gallery</a><a href="#bibtex">BibTeX</a>
+        <a href="#results">Results</a><a href="#abstract">Abstract</a><a href="#overview">Method</a><a href="#gallery">Gallery</a><a href="#bibtex">BibTeX</a>
       </nav>
     </div>
   </header>
@@ -37,6 +37,19 @@
     <section id="abstract" class="prose">
       <h2>Abstract</h2>
       <p>Text-guided editing must realize the requested change while preserving the original image outside the intended edit. HiFiEdit is a training-free method that uses aligned inversion to cache source features at matching timesteps. During denoising, regional source-feature replacement protects content outside the edit, and target-conditioned features drive the editable region. For object removal, task-dependent initialization reduces the influence of the original object. The editing pass uses a single target denoising branch.</p>
+    </section>
+    <section id="overview">
+      <h2>Method overview</h2>
+      <div class="prose">
+        <p>Imagine changing a green backpack to red while keeping the door, wall, and objects around it intact. The edit mask marks the backpack as editable and the rest of the scene as protected.</p>
+        <p>During inversion, HiFiEdit caches source features at selected timesteps and transformer blocks. During editing, it reuses those features in protected regions while the target prompt guides the backpack recoloring. For object removal, HiFiEdit starts the editable region from fresh noise so the original object leaves less of a trace.</p>
+      </div>
+      <figure class="overview">
+        <a href="overview.pdf" aria-label="Open the HiFiEdit method overview PDF">
+          <img src="overview.png" width="1350" height="760" loading="lazy" alt="HiFiEdit workflow showing source-feature caching during inversion, task-specific initialization, and regional feature replacement during target denoising.">
+        </a>
+        <figcaption>Aligned inversion provides the source features for the editing pass. <a href="overview.pdf">View full-size PDF</a></figcaption>
+      </figure>
     </section>
     <section id="gallery">
       <h2>Explore all 700 edits</h2>
