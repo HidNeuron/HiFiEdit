@@ -40,14 +40,14 @@
   <main class="wrap">
     <section id="results">
       <h2>PIE-Bench results</h2>
-      <p>Visual assessment of the same 700 PIE-Bench instructions on FLUX.1-dev, SD3.5-Medium, and FLUX.1-dev (4B).</p>
+      <p>Visual assessment of the same 700 PIE-Bench instructions on FLUX.1-dev, SD3.5-Medium, and FLUX.2-klein (4B).</p>
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
               <th scope="col" rowspan="2">Outcome</th><th scope="col" rowspan="2">Definition</th>
               <th scope="colgroup" colspan="2">FLUX.1-dev</th><th scope="colgroup" colspan="2">SD3.5-Medium</th>
-              <th scope="colgroup" colspan="2">FLUX.1-dev (4B)</th>
+              <th scope="colgroup" colspan="2">FLUX.2-klein (4B)</th>
             </tr>
             <tr><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th></tr>
           </thead>
@@ -58,7 +58,6 @@
           </tbody>
         </table>
       </div>
-      <p class="note">FLUX.1-dev (4B) is the display label for results generated with the <a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B">FLUX.2 [klein] 4B checkpoint</a>.</p>
     </section>
     <!--
     <section id="abstract" class="prose">
@@ -81,7 +80,7 @@
     <section id="gallery">
       <h2>Explore all 700 edits</h2>
       <form id="filters" role="search">
-        <label>Backbone<select id="backbone"><option value="flux">FLUX.1-dev</option><option value="sd35">SD3.5-Medium</option><option value="klein">FLUX.1-dev (4B)</option></select></label>
+        <label>Backbone<select id="backbone"><option value="flux">FLUX.1-dev</option><option value="sd35">SD3.5-Medium</option><option value="klein">FLUX.2-klein (4B)</option></select></label>
         <label>Search<input id="query" type="search" placeholder="Sample ID, instruction, or prompt"></label>
         <label>Category<select id="category"><option value="">All categories</option></select></label>
         <label>HiFiEdit outcome<select id="hifi"></select></label>
