@@ -73,7 +73,3 @@ dialog img { display: block; max-width: 100%; max-height: 78vh; margin: auto; }
 .overview { margin-top: 22px; }
 .overview img { width: 100%; height: auto; aspect-ratio: auto; border: 1px solid var(--line); border-radius: 8px; }
 .overview figcaption { color: var(--muted); font-weight: 400; }
-
-.metrics-heading { margin-top: 28px; }
-.metrics { min-width: 0; max-width: 620px; }
-.metrics td { text-align: center; }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="HiFiEdit is a training-free image editor. Explore a side-by-side comparison of HiFiEdit and DirectEdit on all 700 PIE-Bench cases.">
   <title>HiFiEdit: Image Editing with High Fidelity</title>
-  <link rel="stylesheet" href="style.css?v=klein">
+  <link rel="stylesheet" href="style.css?v=results">
   <script defer src="data.js"></script>
   <script defer src="flux-results.js"></script>
   <script defer src="klein-results.js"></script>
@@ -40,14 +40,14 @@
   <main class="wrap">
     <section id="results">
       <h2>PIE-Bench results</h2>
-      <p>Visual assessment of the same 700 PIE-Bench instructions on FLUX.1-dev, SD3.5-Medium, and FLUX.2 [klein] 4B.</p>
+      <p>Visual assessment of the same 700 PIE-Bench instructions on FLUX.1-dev, SD3.5-Medium, and FLUX.1-dev (4B).</p>
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
               <th scope="col" rowspan="2">Outcome</th><th scope="col" rowspan="2">Definition</th>
               <th scope="colgroup" colspan="2">FLUX.1-dev</th><th scope="colgroup" colspan="2">SD3.5-Medium</th>
-              <th scope="colgroup" colspan="2">FLUX.2 [klein] 4B</th>
+              <th scope="colgroup" colspan="2">FLUX.1-dev (4B)</th>
             </tr>
             <tr><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th></tr>
           </thead>
@@ -58,21 +58,7 @@
           </tbody>
         </table>
       </div>
-      <h3 class="metrics-heading">FLUX.2 [klein] 4B quantitative metrics</h3>
-      <div class="table-scroll">
-        <table class="metrics">
-          <thead><tr><th scope="col">Metric</th><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Target CLIP ↑</th><td><strong>26.90</strong></td><td>26.32</td></tr>
-            <tr><th scope="row">Edited-region target CLIP ↑</th><td><strong>23.99</strong></td><td>23.47</td></tr>
-            <tr><th scope="row">Unedited-region PSNR ↑</th><td>28.90</td><td><strong>33.07</strong></td></tr>
-            <tr><th scope="row">Unedited-region LPIPS ↓</th><td>33.86</td><td><strong>21.69</strong></td></tr>
-            <tr><th scope="row">Unedited-region SSIM ↑</th><td>94.11</td><td><strong>95.62</strong></td></tr>
-            <tr><th scope="row">Structure distance ↓</th><td>50.36</td><td><strong>39.30</strong></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">CLIP and structure distance cover all 700 pairs. Unedited-region metrics use the same 556 cases with valid protected regions for both methods.</p>
+      <p class="note">FLUX.1-dev (4B) is the display label for results generated with the <a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B">FLUX.2 [klein] 4B checkpoint</a>.</p>
     </section>
     <!--
     <section id="abstract" class="prose">
@@ -95,7 +81,7 @@
     <section id="gallery">
       <h2>Explore all 700 edits</h2>
       <form id="filters" role="search">
-        <label>Backbone<select id="backbone"><option value="flux">FLUX.1-dev</option><option value="sd35">SD3.5-Medium</option><option value="klein">FLUX.2 [klein] 4B</option></select></label>
+        <label>Backbone<select id="backbone"><option value="flux">FLUX.1-dev</option><option value="sd35">SD3.5-Medium</option><option value="klein">FLUX.1-dev (4B)</option></select></label>
         <label>Search<input id="query" type="search" placeholder="Sample ID, instruction, or prompt"></label>
         <label>Category<select id="category"><option value="">All categories</option></select></label>
         <label>HiFiEdit outcome<select id="hifi"></select></label>
