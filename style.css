@@ -14,7 +14,7 @@ a { color: var(--green); text-underline-offset: 0.2em; }
 .wrap { max-width: 1130px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 48px); }
 .hero { text-align: center; padding: clamp(48px, 9vw, 105px) 0 clamp(35px, 6vw, 70px); background: #e7f1eb; border-bottom: 1px solid var(--line); }
 h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.12; }
-h1 { font-size: clamp(2.2rem, 5.4vw, 4.65rem); letter-spacing: -.045em; max-width: 1040px; margin: 0 auto 28px; }
+h1 { font-size: clamp(1.5rem, 3.5vw, 2.75rem); letter-spacing: -.045em; max-width: 1040px; margin: 0 auto 28px; }
 h2 { font-size: clamp(1.95rem, 4vw, 3rem); letter-spacing: -.03em; margin: 0 0 10px; }
 h3 { margin: .25rem 0 .8rem; line-height: 1.35; font-size: 1.15rem; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
