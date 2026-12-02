@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="HiFiEdit is a training-free image editor. Explore a side-by-side comparison of HiFiEdit and DirectEdit on all 700 PIE-Bench cases.">
   <title>HiFiEdit: Image Editing with High Fidelity</title>
-  <link rel="stylesheet" href="style.css?v=title">
+  <link rel="stylesheet" href="style.css?v=backbones">
   <script defer src="data.js"></script>
-  <script defer src="gallery-v2.js?v=object-removal"></script>
+  <script defer src="flux-results.js"></script>
+  <script defer src="gallery-v2.js?v=backbones"></script>
 </head>
 <body>
   <header class="hero">
@@ -38,14 +39,20 @@
   <main class="wrap">
     <section id="results">
       <h2>PIE-Bench results</h2>
-      <p>Visual assessment of 700 paired edits on SD3.5. Each method produced one result per instruction.</p>
+      <p>Visual assessment of the same 700 PIE-Bench instructions on FLUX.1-dev and SD3.5.</p>
       <div class="table-scroll">
         <table>
-          <thead><tr><th scope="col">Outcome</th><th scope="col">Definition</th><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th></tr></thead>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Outcome</th><th scope="col" rowspan="2">Definition</th>
+              <th scope="colgroup" colspan="2">FLUX.1-dev</th><th scope="colgroup" colspan="2">SD3.5</th>
+            </tr>
+            <tr><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th></tr>
+          </thead>
           <tbody>
-            <tr data-rating="Success"><th scope="row">Success</th><td>The requested edit is clearly completed, content outside the intended edit is substantially preserved, and there are no conspicuous artifacts.</td><td></td><td></td></tr>
-            <tr data-rating="Partial success"><th scope="row">Partial success</th><td>The result makes meaningful progress toward the requested edit, or completes it with visible artifacts or substantial changes to unrelated content.</td><td></td><td></td></tr>
-            <tr data-rating="Failure"><th scope="row">Failure</th><td>The result shows little or no meaningful progress toward the requested edit, or changes the image to an incorrect target.</td><td></td><td></td></tr>
+            <tr data-rating="Success"><th scope="row">Success</th><td>The requested edit is clearly completed, content outside the intended edit is substantially preserved, and there are no conspicuous artifacts.</td><td></td><td></td><td></td><td></td></tr>
+            <tr data-rating="Partial success"><th scope="row">Partial success</th><td>The result makes meaningful progress toward the requested edit, or completes it with visible artifacts or substantial changes to unrelated content.</td><td></td><td></td><td></td><td></td></tr>
+            <tr data-rating="Failure"><th scope="row">Failure</th><td>The result shows little or no meaningful progress toward the requested edit, or changes the image to an incorrect target.</td><td></td><td></td><td></td><td></td></tr>
           </tbody>
         </table>
       </div>
@@ -69,6 +76,7 @@
     <section id="gallery">
       <h2>Explore all 700 edits</h2>
       <form id="filters" role="search">
+        <label>Backbone<select id="backbone"><option value="flux">FLUX.1-dev</option><option value="sd35">SD3.5</option></select></label>
         <label>Search<input id="query" type="search" placeholder="Sample ID, instruction, or prompt"></label>
         <label>Category<select id="category"><option value="">All categories</option></select></label>
         <label>HiFiEdit outcome<select id="hifi"></select></label>

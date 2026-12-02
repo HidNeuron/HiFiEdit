@@ -4,6 +4,19 @@ const methods = ['hifiedit', 'directedit'];
 const ratings = ['Success', 'Partial success', 'Failure'];
 const labels = ['Original', 'HiFiEdit', 'DirectEdit'];
 const pageSize = 12;
+const backboneCases = {
+    flux: cases.map(item => ({
+        ...item,
+        comment: undefined,
+        ...fluxOutcomes[item.id],
+        images: [
+            item.images[0],
+            `flux/hifiedit/${item.id}/edit_awg.webp`,
+            `flux/directedit/${item.id}/official_edit.webp`,
+        ],
+    })),
+    sd35: cases,
+};
 let page = 0;
 
 function element(tag, content, className) {
@@ -14,9 +27,11 @@ function element(tag, content, className) {
 }
 
 document.querySelectorAll('tr[data-rating]').forEach(row => {
-    methods.forEach((method, i) => {
-        const count = cases.filter(item => item[method].status === row.dataset.rating).length;
-        row.cells[i + 2].textContent = count;
+    Object.values(backboneCases).forEach((items, backboneIndex) => {
+        methods.forEach((method, methodIndex) => {
+            const count = items.filter(item => item[method].status === row.dataset.rating).length;
+            row.cells[2 + backboneIndex * methods.length + methodIndex].textContent = count;
+        });
     });
 });
 categories.forEach((category, i) => byId('category').add(new Option(category, i)));
@@ -28,7 +43,7 @@ for (const id of ['hifi', 'direct']) {
 function createCard(item) {
     const card = element('article');
     const caseLink = element('a', item.id);
-    caseLink.href = '#case=' + item.id;
+    caseLink.href = '#case=' + byId('backbone').value + '/' + item.id;
     const meta = element('div', '', 'meta');
     meta.append(caseLink, ' · ' + categories[item.category]);
     card.append(meta, element('h3', item.instruction || item.target_prompt));
@@ -79,7 +94,7 @@ function render() {
     const category = byId('category').value;
     const hifi = byId('hifi').value;
     const direct = byId('direct').value;
-    const shown = cases.filter(item =>
+    const shown = backboneCases[byId('backbone').value].filter(item =>
         (!category || item.category === category) &&
         (!hifi || item.hifiedit.status === hifi) &&
         (!direct || item.directedit.status === direct) &&
@@ -98,10 +113,11 @@ function render() {
 }
 
 function openCaseLink() {
-    const match = /^#case=(\d{12})$/.exec(location.hash);
+    const match = /^#case=(?:(flux|sd35)\/)?(\d{12})$/.exec(location.hash);
     if (!match) return false;
     byId('filters').reset();
-    byId('query').value = match[1];
+    byId('backbone').value = match[1] || 'sd35';
+    byId('query').value = match[2];
     page = 0;
     render();
     byId('gallery').scrollIntoView();
@@ -136,6 +152,7 @@ byId('copy').addEventListener('click', async () => {
 });
 window.addEventListener('hashchange', openCaseLink);
 if (!openCaseLink()) {
+    byId('backbone').value = 'flux';
     byId('category').value = String(categories.indexOf('Object removal'));
     render();
 }
