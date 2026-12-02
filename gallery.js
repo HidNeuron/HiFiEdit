@@ -135,5 +135,4 @@ byId('copy').addEventListener('click', async () => {
     }
 });
 window.addEventListener('hashchange', openCaseLink);
-byId('featured').append(createCard(cases.find(item => item.id === '314000000006')));
 if (!openCaseLink()) render();
