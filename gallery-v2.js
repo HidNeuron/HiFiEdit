@@ -16,8 +16,8 @@ function pairedBackbone(outcomes, editedImage) {
 const backboneCases = {
     flux: pairedBackbone(fluxOutcomes, (id, method) =>
         `flux/${method}/${id}/${method === 'hifiedit' ? 'edit_awg' : 'official_edit'}.webp`),
-    sd35: cases,
     klein: pairedBackbone(kleinOutcomes, (id, method) => `klein/${method}/${id}/edit.webp${method === "hifiedit" ? "?v=s30-b20" : ""}`),
+    sd35: cases,
 };
 let page = 0;
 

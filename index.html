@@ -9,7 +9,7 @@
   <script defer src="data.js"></script>
   <script defer src="flux-results.js"></script>
   <script defer src="klein-results.js?v=s30-b20"></script>
-  <script defer src="gallery-v2.js?v=klein-s30-b20"></script>
+  <script defer src="gallery-v2.js?v=klein-first"></script>
 </head>
 <body>
   <header class="hero">
@@ -40,14 +40,14 @@
   <main class="wrap">
     <section id="results">
       <h2>PIE-Bench results</h2>
-      <p>Visual assessment of the same 700 PIE-Bench instructions on FLUX.1-dev, SD3.5-Medium, and FLUX.2-klein (4B). On Klein 4B, HiFiEdit replaces source features at all 30 denoising steps in the final 20 single-stream blocks.</p>
+      <p>Visual assessment of the same 700 PIE-Bench instructions on FLUX.1-dev, FLUX.2-klein (4B), and SD3.5-Medium. On Klein 4B, HiFiEdit replaces source features at all 30 denoising steps in the final 20 single-stream blocks.</p>
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
               <th scope="col" rowspan="2">Outcome</th><th scope="col" rowspan="2">Definition</th>
-              <th scope="colgroup" colspan="2">FLUX.1-dev</th><th scope="colgroup" colspan="2">SD3.5-Medium</th>
-              <th scope="colgroup" colspan="2">FLUX.2-klein (4B)</th>
+              <th scope="colgroup" colspan="2">FLUX.1-dev</th><th scope="colgroup" colspan="2">FLUX.2-klein (4B)</th>
+              <th scope="colgroup" colspan="2">SD3.5-Medium</th>
             </tr>
             <tr><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th><th scope="col">HiFiEdit</th><th scope="col">DirectEdit</th></tr>
           </thead>
@@ -80,7 +80,7 @@
     <section id="gallery">
       <h2>Explore all 700 edits</h2>
       <form id="filters" role="search">
-        <label>Backbone<select id="backbone"><option value="flux">FLUX.1-dev</option><option value="sd35">SD3.5-Medium</option><option value="klein">FLUX.2-klein (4B)</option></select></label>
+        <label>Backbone<select id="backbone"><option value="flux">FLUX.1-dev</option><option value="klein">FLUX.2-klein (4B)</option><option value="sd35">SD3.5-Medium</option></select></label>
         <label>Search<input id="query" type="search" placeholder="Sample ID, instruction, or prompt"></label>
         <label>Category<select id="category"><option value="">All categories</option></select></label>
         <label>HiFiEdit outcome<select id="hifi"></select></label>
