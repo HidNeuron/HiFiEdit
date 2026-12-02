@@ -41,7 +41,7 @@
     <section id="overview">
       <h2>Method overview</h2>
       <div class="prose">
-        <p>During inversion, HiFiEdit caches source features at selected timesteps and transformer blocks. During editing, it reuses those features in protected regions while the target prompt guides the backpack recoloring. For object removal, HiFiEdit starts the editable region from fresh noise so the original object leaves less of a trace.</p>
+        <p>During inversion, HiFiEdit caches source features at designated timesteps and Transformer blocks. During editing, it reuses those features in the protected region while the target prompt guides editing of the target region. For object removal, HiFiEdit starts the target region from fresh noise to reduce source information from the original object.</p>
       </div>
       <figure class="overview">
         <a href="overview.pdf" aria-label="Open the HiFiEdit method overview PDF">
